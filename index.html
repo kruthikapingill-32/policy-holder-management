@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PolicyPro | Policy Holder Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            📄 PolicyPro
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#dashboard">🏠 Dashboard</a></li>
+            <li><a href="#register">👤 Register Holder</a></li>
+            <li><a href="#issue-policy">📋 Issue Policy</a></li>
+            <li><a href="#holders">👥 Policy Holders</a></li>
+            <li><a href="#holder-detail">🔍 Holder Details</a></li>
+            <li><a href="#premiums">💰 Premium Collection</a></li>
+            <li><a href="#renewals">🔄 Renewals</a></li>
+            <li><a href="#claims">📑 Claims</a></li>
+            <li><a href="#communication">📧 Communication</a></li>
+            <li><a href="#reports">📊 Reports</a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <a href="#login">🚪 Logout</a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Top Navigation -->
+        <header class="top-bar">
+            <div>
+                <h2>Policy Management</h2>
+                <p>Welcome back, Admin!</p>
+            </div>
+            <div class="admin-profile">
+                👤 Admin
+            </div>
+        </header>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="page">
+            <h2>Dashboard Overview</h2>
+            <p>Monitor your insurance policy activities.</p>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>Total Holders</h3>
+                    <h1 id="totalHolders">0</h1>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Active Policies</h3>
+                    <h1 id="activePolicies">0</h1>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Premium Collection</h3>
+                    <h1 id="totalPremium">₹0</h1>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Pending Claims</h3>
+                    <h1 id="pendingClaims">0</h1>
+                </div>
+            </div>
+        </section>
+
+        <!-- Register Holder -->
+        <section id="register" class="page">
+            <h2>Register Policy Holder</h2>
+
+            <form id="holderForm">
+                <input type="text" id="holderName" placeholder="Full Name" required>
+                <input type="email" id="holderEmail" placeholder="Email Address" required>
+                <input type="tel" id="holderPhone" placeholder="Phone Number" required>
+                <input type="text" id="holderAddress" placeholder="Address" required>
+                <input type="date" id="holderDob" required>
+
+                <select id="holderGender" required>
+                    <option value="">Select Gender</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+
+                <input type="text" id="nominee" placeholder="Nominee Name" required>
+                <input type="text" id="nomineeRelation" placeholder="Nominee Relationship" required>
+                <input type="text" id="occupation" placeholder="Occupation">
+                <input type="number" id="income" placeholder="Annual Income">
+
+                <button type="submit">Register Holder</button>
+            </form>
+        </section>
+
+        <!-- Issue Policy -->
+        <section id="issue-policy" class="page">
+            <h2>Issue New Policy</h2>
+
+            <form id="policyForm">
+                <select id="policyHolder" required>
+                    <option value="">Select Policy Holder</option>
+                </select>
+
+                <select id="policyType" required>
+                    <option value="">Select Policy Type</option>
+                    <option>Endowment Plan</option>
+                    <option>Health Insurance</option>
+                    <option>Money Back Plan</option>
+                    <option>Child Plan</option>
+                    <option>Pension Plan</option>
+                    <option>Term Insurance</option>
+                </select>
+
+                <input type="number" id="premiumAmount" placeholder="Premium Amount" required>
+                <input type="number" id="policyTerm" placeholder="Policy Term (Years)" required>
+                <input type="number" id="sumAssured" placeholder="Sum Assured" required>
+
+                <select id="paymentFrequency" required>
+                    <option value="">Payment Frequency</option>
+                    <option>Monthly</option>
+                    <option>Quarterly</option>
+                    <option>Half-Yearly</option>
+                    <option>Yearly</option>
+                    <option>Single Premium</option>
+                </select>
+
+                <input type="date" id="startDate" required>
+
+                <button type="submit">Issue Policy</button>
+            </form>
+        </section>
+
+        <!-- Policy Holder Listing -->
+        <section id="holders" class="page">
+            <h2>Policy Holder Listing</h2>
+
+            <input type="text" id="searchHolder"
+                placeholder="Search policy holders...">
+
+            <select id="filterPolicy">
+                <option value="">All Policy Types</option>
+                <option>Endowment Plan</option>
+                <option>Health Insurance</option>
+                <option>Money Back Plan</option>
+                <option>Child Plan</option>
+                <option>Pension Plan</option>
+                <option>Term Insurance</option>
+            </select>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="holderTable"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Holder Details -->
+        <section id="holder-detail" class="page">
+            <h2>Policy Holder Details</h2>
+            <div id="holderDetails">
+                <p>Select a holder from the listing to view details.</p>
+            </div>
+        </section>
+
+        <!-- Premium Collection -->
+        <section id="premiums" class="page">
+            <h2>Premium Collection</h2>
+
+            <form id="premiumForm">
+                <select id="premiumPolicy" required>
+                    <option value="">Select Policy</option>
+                </select>
+
+                <input type="number" id="paidAmount"
+                    placeholder="Payment Amount" required>
+
+                <input type="date" id="paymentDate" required>
+
+                <select id="paymentMethod" required>
+                    <option value="">Payment Method</option>
+                    <option>Cash</option>
+                    <option>UPI</option>
+                    <option>Bank Transfer</option>
+                    <option>Card</option>
+                </select>
+
+                <button type="submit">Collect Premium</button>
+            </form>
+
+            <div id="premiumHistory"></div>
+        </section>
+
+        <!-- Renewals -->
+        <section id="renewals" class="page">
+            <h2>Renewal Management</h2>
+            <div id="renewalList">
+                <p>No renewal records available.</p>
+            </div>
+        </section>
+
+        <!-- Claims -->
+        <section id="claims" class="page">
+            <h2>Claim Processing</h2>
+
+            <form id="claimForm">
+                <select id="claimPolicy" required>
+                    <option value="">Select Policy</option>
+                </select>
+
+                <input type="number" id="claimAmount"
+                    placeholder="Claim Amount" required>
+
+                <input type="date" id="claimDate" required>
+
+                <textarea id="claimDescription"
+                    placeholder="Describe the claim" required></textarea>
+
+                <button type="submit">Submit Claim</button>
+            </form>
+
+            <div id="claimHistory"></div>
+        </section>
+
+        <!-- Communication -->
+        <section id="communication" class="page">
+            <h2>Communication Center</h2>
+
+            <form id="communicationForm">
+                <select id="communicationHolder" required>
+                    <option value="">Select Policy Holder</option>
+                </select>
+
+                <select id="messageType" required>
+                    <option value="">Select Message Type</option>
+                    <option>Premium Reminder</option>
+                    <option>Renewal Reminder</option>
+                    <option>Claim Update</option>
+                    <option>General Notification</option>
+                </select>
+
+                <input type="text" id="messageSubject"
+                    placeholder="Message Subject" required>
+
+                <textarea id="messageContent"
+                    placeholder="Write your message..." required></textarea>
+
+                <button type="submit">Send Notification</button>
+            </form>
+
+            <div id="communicationHistory"></div>
+        </section>
+
+        <!-- Reports -->
+        <section id="reports" class="page">
+            <h2>Policy Reports</h2>
+
+            <div id="reportContent">
+                <p>Generate reports of policy holders, premiums and claims.</p>
+            </div>
+
+            <button type="button" id="generateReport">
+                Generate Report
+            </button>
+
+            <button type="button" id="exportCSV">
+                Export CSV
+            </button>
+        </section>
+
+        <!-- Login -->
+        <section id="login" class="page">
+            <h2>Admin Login</h2>
+
+            <form id="loginForm">
+                <input type="email" placeholder="Email Address" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+        </section>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
